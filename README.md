@@ -1,75 +1,109 @@
-# React + TypeScript + Vite
+# Loan EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive Loan EMI Calculator built using React, TypeScript, and Vite. This application helps users calculate their monthly loan instalments, total interest payable, and overall repayment amount.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Calculate monthly EMI using the standard EMI formula.
+- Calculate total interest and total repayment.
+- Support zero-interest loans.
+- Validate loan amount, interest rate, and tenure.
+- Display principal vs. interest breakdown.
+- Reset calculator inputs.
+- Responsive design for desktop and mobile devices.
+- Indian Rupee currency formatting.
 
-## React Compiler
+## Technology Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite
+- CSS
+- Lucide React
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+src/
+├── components/
+│   └── LoanBreakdown.tsx
+├── utils/
+│   └── emiCalculator.ts
+├── App.tsx
+├── App.css
+├── index.css
+└── main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js
+- npm
 
+### Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
 ```
+
+Navigate to the project:
+
+```bash
+cd loan-emi-calculator
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+## EMI Calculation Formula
+
+The application uses the standard EMI formula:
+
+EMI = [P × r × (1+r)^n] / [(1+r)^n - 1]
+
+Where:
+
+- P = Principal loan amount
+- r = Monthly interest rate
+- n = Total number of monthly instalments
+
+For zero-interest loans, EMI is calculated as principal divided by the number of months.
+
+## Testing
+
+Tested scenarios include:
+
+- Normal loan EMI calculation.
+- Zero-interest loan calculation.
+- Empty input validation.
+- Negative loan amount validation.
+- Reset functionality.
+- Responsive layout.
+
+## Author
+
+Developed as part of the Senior Mobile App Developer technical assignment.
+
+
+## Application Preview
+
+![Loan EMI Calculator](screenshots/emi-calculator.png)
