@@ -47,7 +47,7 @@ src/
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/JeevaJK143/loan-emi-calculator.git
 ```
 
 Navigate to the project:
