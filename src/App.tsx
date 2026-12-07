@@ -78,7 +78,7 @@ function App() {
 
     setResult(emiResult);
   };
-
+  
   const handleReset = () => {
     setLoanAmount("500000");
     setInterestRate("10");
