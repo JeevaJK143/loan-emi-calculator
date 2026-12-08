@@ -16,7 +16,6 @@ export function calculateEmi(
 
   let monthlyEmi: number;
 
-  // Handle zero-interest loans separately
   if (monthlyRate === 0) {
     monthlyEmi = principal / months;
   } else {
